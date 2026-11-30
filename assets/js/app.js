@@ -315,7 +315,7 @@ function bindOneline(root){
 /* ---------- 1면 · 사주프로그램 배너 ---------- */
 function programBanner(){
   return `<a class="progbanner" href="#/program">
-    <span class="progbanner__tag">NEW · 1년 이용권</span>
+    <span class="progbanner__tag">NEW · 평생 이용권</span>
     <span class="progbanner__mid">
       <b>💻 정운 사주분석 웹 프로그램</b>
       <span>만세력 · 자미두수 12궁 · 30~100P 정밀 분석 — 내 사주를 직접 돌려보는 프로그램</span>
@@ -591,7 +591,7 @@ const PROG_FEATS = [
   { no:'03', t:'사주 × 자미두수 교차 결론', d:'두 체계가 같은 지점을 가리키는 곳만 추려 핵심 결론 카드로 보여 줍니다. 해석이 겹칠수록 결론은 선명해집니다.' },
   { no:'04', t:'명식 5인 저장', d:'내 명식은 물론 가족·연인·단골 손님의 명식을 최대 5개까지 저장하고 이름으로 다시 불러옵니다.' },
   { no:'05', t:'30·60·100P 리포트 연결', d:'프로그램에서 확인한 명식을 그대로 가지고 정밀 분석지(30P·60P·100P)로 이어집니다.' },
-  { no:'06', t:'이용권(라이선스) 잠금', d:'판매용 프로그램은 이용권 코드로 열립니다. 코드 하나로 1년간 사용하고, 파일은 설치 없이 실행됩니다.' }
+  { no:'06', t:'이용권(라이선스) 잠금', d:'판매용 프로그램은 이용권 코드로 열립니다. 코드 하나로 기간 제한 없이 사용하고, 파일은 설치 없이 실행됩니다.' }
 ];
 function viewProgram(){
   return `
@@ -603,7 +603,7 @@ function viewProgram(){
         <p class="prog-hero__lead">생년월일 하나를 넣으면 실제 만세력으로 사주팔자와 자미두수 12궁을 계산해 한 화면에 펼칩니다. 오행·십성·대운·세운, 그리고 사주와 자미두수를 겹친 교차 결론까지 — 상담 전에 내 명식을 직접 확인하고 싶은 분을 위한 프로그램입니다.</p>
         <div class="prog-hero__btns">
           <button class="btn btn--ink" type="button" data-program-preview>프로그램 화면 미리보기 →</button>
-          <button class="btn btn--gold" type="button" data-program-buy="year">다운로드 &amp; 1년 이용권</button>
+          <button class="btn btn--gold" type="button" data-program-buy="year">다운로드 &amp; 평생 이용권</button>
         </div>
         <p class="prog-hero__note">프로그램 파일 1개로 실행 · 설치 없음 · 인터넷 없이 계산</p>
       </div>
@@ -644,31 +644,31 @@ function viewProgram(){
         <div class="plan">
           <span class="plan__tag">정밀 분석지</span>
           <b class="plan__name">30P · 60P · 100P</b>
-          <div class="plan__price"><b>19,900</b><span>원부터</span></div>
+          <div class="plan__price"><b>20,000</b><span>원부터</span></div>
           <p>운명의 나침반 30P · 지도 60P · 마스터 플랜 100P.</p>
           <a class="btn btn--ghost btn--block" href="${LANDING}" target="_blank" rel="noopener">정밀분석 보기</a>
         </div>
         <div class="plan plan--year">
           <span class="plan__tag">PROGRAM</span>
-          <b class="plan__name">사주프로그램 1년 이용권</b>
-          <div class="plan__price"><b>상담</b><span>안내 · 카톡 신청</span></div>
-          <p>프로그램 + 이용권 코드 + 63p 해설 전자책.</p>
+          <b class="plan__name">사주프로그램 평생 이용권</b>
+          <div class="plan__price"><b>89,000</b><span>원 · 평생</span></div>
+          <p>프로그램 + 이용권 코드 + 63p 해설 전자책. 지금 와디즈 1차 특가 49,000원.</p>
           <button class="btn btn--gold btn--block" type="button" data-program-buy="year">다운로드 &amp; 신청하기</button>
         </div>
       </div>
     </section>
 
     <section class="prog-block prog-flow">
-      <h2>1년 이용권, 이렇게 받습니다</h2>
+      <h2>평생 이용권, 이렇게 받습니다</h2>
       <ol class="prog-flow__steps">
         <li><span>1</span><b>카톡 1:1 상담</b><i>이용 기간과 결제 방법을 안내받고 신청합니다.</i></li>
         <li><span>2</span><b>결제 확인</b><i>입금이 확인되면 이용권 코드를 발급합니다.</i></li>
         <li><span>3</span><b>파일 · 코드 수령</b><i>프로그램 파일과 코드를 카톡·메일로 보내드립니다.</i></li>
-        <li><span>4</span><b>코드 입력 후 사용</b><i>프로그램 첫 화면에 코드를 넣으면 1년간 열립니다.</i></li>
+        <li><span>4</span><b>코드 입력 후 사용</b><i>프로그램 첫 화면에 코드를 넣으면 기간 제한 없이 열립니다.</i></li>
       </ol>
-      <p class="prog-flow__note"><b>결제 안내</b> — 현재 카드결제(PG) 연동 전입니다. 그래서 1년 이용권 신청과 결제는 카카오채널 1:1 상담으로 안내드리고, 결제 확인 후 프로그램 파일과 이용권 코드를 보내드립니다. 무료 4P는 이 사이트에서 바로 넘겨 볼 수 있고, 30P·60P·100P 정밀분석지는 정밀분석 페이지에서 진행됩니다. 환불·이용 조건은 결제 전 상담에서 안내드립니다.</p>
+      <p class="prog-flow__note"><b>결제 안내</b> — 현재 카드결제(PG) 연동 전입니다. 그래서 평생 이용권 신청과 결제는 카카오채널 1:1 상담으로 안내드리고, 결제 확인 후 프로그램 파일과 이용권 코드를 보내드립니다. 무료 4P는 이 사이트에서 바로 넘겨 볼 수 있고, 30P·60P·100P 정밀분석지는 정밀분석 페이지에서 진행됩니다. 환불·이용 조건은 결제 전 상담에서 안내드립니다.</p>
       <div class="prog-flow__btns">
-        <a class="btn btn--gold" href="${KAKAO}" target="_blank" rel="noopener">카톡으로 1년 이용권 상담 →</a>
+        <a class="btn btn--gold" href="${KAKAO}" target="_blank" rel="noopener">카톡으로 평생 이용권 상담 →</a>
         <button class="btn btn--ghost" type="button" data-program-preview>프로그램 화면 먼저 보기</button>
       </div>
     </section>
@@ -677,9 +677,9 @@ function viewProgram(){
       <div class="sec-head"><div class="sec-head__l"><h2>자주 묻는 질문</h2><span class="en">FAQ</span></div></div>
       <div class="prog-faq">
         <details><summary>프로그램을 따로 설치해야 하나요?</summary><p>아니요. 파일 하나(HTML)로 실행됩니다. PC나 휴대폰 브라우저에서 파일을 열면 되고, 계산은 인터넷 없이도 됩니다.</p></details>
-        <details><summary>1년 이용권은 어떻게 쓰나요?</summary><p>결제 후 받은 이용권 코드를 프로그램 첫 화면에 넣으면 1년간 열립니다. 코드 하나로 한 대의 기기에서 사용하는 것을 기준으로 안내드립니다.</p></details>
+        <details><summary>평생 이용권은 어떻게 쓰나요?</summary><p>결제 후 받은 이용권 코드를 프로그램 첫 화면에 넣으면 기간 제한 없이 열립니다. 코드 하나로 한 대의 기기에서 사용하는 것을 기준으로 안내드립니다.</p></details>
         <details><summary>아이폰에서도 되나요?</summary><p>네. 사파리나 파일 앱에서 받은 파일을 열면 됩니다. 화면이 좁으면 가로로 돌려 보세요.</p></details>
-        <details><summary>미리보기에서 직접 입력해 볼 수는 없나요?</summary><p>미리보기는 실제 화면 3장만 보여 드립니다. 명식을 직접 입력해 보는 것은 1년 이용권을 받은 뒤 가능합니다. 내 사주를 글로 먼저 읽고 싶다면 무료 4P부터 보세요.</p></details>
+        <details><summary>미리보기에서 직접 입력해 볼 수는 없나요?</summary><p>미리보기는 실제 화면 3장만 보여 드립니다. 명식을 직접 입력해 보는 것은 평생 이용권을 받은 뒤 가능합니다. 내 사주를 글로 먼저 읽고 싶다면 무료 4P부터 보세요.</p></details>
         <details><summary>결제는 어떻게 하나요?</summary><p>지금은 카드결제 연동 전이라 카톡 1:1 상담으로 신청과 결제를 안내합니다. 무료 4P는 사이트에서 바로 보고, 정밀분석지 주문은 주문 페이지에서 진행됩니다.</p></details>
         <details><summary>분석 결과를 믿어도 되나요?</summary><p>모든 결과는 전통 명리학의 계산 규칙과 상징 해석을 바탕으로 한 참고·오락 정보입니다. 미래를 보장하지 않으며, 의료·투자·법률 같은 중요한 결정의 근거로 삼을 수 없습니다.</p></details>
       </div>
@@ -741,7 +741,7 @@ function viewSection(cid){
         <span class="promo__tag">PRECISION REPORT</span>
         <h4>4페이지로 부족했다면<br>30P · 60P · 100P</h4>
         <p>재물·애정·커리어·월별 길흉·귀인까지. 정운이 직접 쓰는 정밀 분석지.</p>
-        <div class="promo__price"><b>19,900</b><span>원부터</span></div>
+        <div class="promo__price"><b>20,000</b><span>원부터</span></div>
         <a class="btn btn--gold btn--block" href="${LANDING}" target="_blank" rel="noopener">정밀분석 보러가기 →</a>
       </div>
     </aside>
@@ -760,7 +760,7 @@ function bodyHTML(blocks){
         <a class="btn btn--red" href="#/4p">🔥 내 사주 4P 무료로 열기</a>
         <a class="btn btn--gold" href="${ORDER}" target="_blank" rel="noopener">2027 정밀분석 보기</a>
       </div>
-      <span class="artcta__n">무료 4P → 본성 · 돈 · 인연 · 2027 &nbsp;|&nbsp; 정밀분석 30P 19,900원부터</span>
+      <span class="artcta__n">무료 4P → 본성 · 돈 · 인연 · 2027 &nbsp;|&nbsp; 정밀분석 30P 20,000원부터</span>
     </div>`;
     if (b.t==='ul') return `<ul>${b.x.map(x=>`<li>${x}</li>`).join('')}</ul>`;
     return `<p>${b.x}</p>`;
@@ -809,7 +809,7 @@ function viewArticle(id){
       <div class="pricechips">
         ${PRICING.map(p=>`<span>${esc(p.pages)} ${esc(p.price)}</span>`).join('')}
       </div>
-      <p class="funnel__note">4P 마지막 페이지에서 정밀 전문분석지(30P·60P·100P)로 바로 이어집니다. 내 명식을 직접 돌려보고 싶다면 <a href="#/program" style="text-decoration:underline">사주분석 프로그램 · 1년 이용권</a>도 있습니다. 모든 분석은 참고·오락 정보입니다.</p>
+      <p class="funnel__note">4P 마지막 페이지에서 정밀 전문분석지(30P·60P·100P)로 바로 이어집니다. 내 명식을 직접 돌려보고 싶다면 <a href="#/program" style="text-decoration:underline">사주분석 프로그램 · 평생 이용권</a>도 있습니다. 모든 분석은 참고·오락 정보입니다.</p>
     </div>
 
     <div class="related">
@@ -1247,7 +1247,7 @@ function render(){
     : cat ? `${cat.ko} | ${BRAND.name}`
     : (r.view==='archive' ? `지난 기사 모아보기 | ${BRAND.name}`
     : (r.view==='4p' ? `무료 4P 맛보기 — 내 사주로 읽는 네 장 | ${BRAND.name}`
-    : (r.view==='program' ? `사주분석 프로그램 · 1년 이용권 | ${BRAND.name}` : '운명사주 정운타임즈 | 운명사주, 정운이 풀다')));
+    : (r.view==='program' ? `사주분석 프로그램 · 평생 이용권 | ${BRAND.name}` : '운명사주 정운타임즈 | 운명사주, 정운이 풀다')));
   window.scrollTo({ top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto' });
   const menu = $('#mobileMenu'); if (menu) menu.classList.remove('is-on');
 }
@@ -1334,25 +1334,25 @@ function bindShare(root, id){
   });
 }
 
-/* ---------- 사주프로그램 · 1년 이용권 신청 모달 ---------- */
+/* ---------- 사주프로그램 · 평생 이용권 신청 모달 ---------- */
 function openProgramModal(){
   const w = $('#programModal'); if (!w) return;
   const body = $('#programBody');
   body.innerHTML = `
     <div class="paybox">
-      <div class="paybox__row"><span>상품</span><b>정운 사주분석 웹 프로그램 · 1년 이용권</b></div>
+      <div class="paybox__row"><span>상품</span><b>정운 사주분석 웹 프로그램 · 평생 이용권</b></div>
       <div class="paybox__row"><span>구성</span><b>프로그램 파일 + 이용권 코드 + 63p 해설 전자책</b></div>
-      <div class="paybox__row"><span>사용 기간</span><b>코드 인증일로부터 1년</b></div>
+      <div class="paybox__row"><span>사용 기간</span><b>기간 제한 없음</b></div>
       <div class="paybox__row"><span>결제</span><b>카톡 1:1 상담 후 안내</b></div>
     </div>
     <p class="paybox__note">현재 카드결제(PG) 연동 전이라, 신청과 결제는 카카오채널 1:1 상담으로 진행합니다. 상담에서 이용 기간과 결제 방법을 안내받고, 입금이 확인되면 <b>이용권 코드</b>와 <b>프로그램 파일</b>을 보내드립니다.</p>
     <ol class="paybox__steps">
       <li>카톡 상담으로 신청 — 이름·생년월일은 미리 보내지 않으셔도 됩니다.</li>
-      <li>결제 확인 후 1년 이용권 코드 발급.</li>
+      <li>결제 확인 후 평생 이용권 코드 발급.</li>
       <li>프로그램 파일과 코드를 받아 첫 화면에 코드 입력 → 바로 사용.</li>
     </ol>
     <div class="paybox__btns">
-      <a class="btn btn--gold" href="${KAKAO}" target="_blank" rel="noopener">카톡으로 1년 이용권 신청 →</a>
+      <a class="btn btn--gold" href="${KAKAO}" target="_blank" rel="noopener">카톡으로 평생 이용권 신청 →</a>
       <a class="btn btn--ghost" href="#/4p" data-close-program>무료 4P 먼저 보기</a>
     </div>
     <p class="paybox__small">프로그램은 설치 없이 파일 하나로 실행되고 인터넷 없이도 계산됩니다. 결과는 참고·오락 정보입니다.</p>`;
@@ -1370,9 +1370,9 @@ function openPreviewModal(){
       <figure><img src="assets/img/program-ziwei.webp" alt="자미두수 12궁 명반"><figcaption><b>② 자미두수 12궁</b>명궁·재백궁·관록궁까지 12궁 명반과 궁별 해설, 종합 해석을 함께 봅니다.</figcaption></figure>
       <figure><img src="assets/img/program-cross.webp" alt="사주와 자미두수 교차 결론"><figcaption><b>③ 교차 결론</b>사주와 자미두수가 같은 지점을 가리키는 곳만 추려 결론 카드로 정리합니다.</figcaption></figure>
     </div>
-    <p class="preview-note">화면은 정식 프로그램의 실제 화면입니다. 명식을 직접 입력해 보는 것은 1년 이용권을 받은 뒤 가능합니다. 내 사주를 글로 먼저 읽고 싶다면 무료 4P부터 보세요.</p>
+    <p class="preview-note">화면은 정식 프로그램의 실제 화면입니다. 명식을 직접 입력해 보는 것은 평생 이용권을 받은 뒤 가능합니다. 내 사주를 글로 먼저 읽고 싶다면 무료 4P부터 보세요.</p>
     <div class="paybox__btns">
-      <button class="btn btn--gold" type="button" data-program-buy="year">1년 이용권 문의 →</button>
+      <button class="btn btn--gold" type="button" data-program-buy="year">평생 이용권 문의 →</button>
       <a class="btn btn--ghost" href="#/4p" data-close-preview>무료 4P 먼저 보기</a>
     </div>`;
   w.classList.add('is-on');
