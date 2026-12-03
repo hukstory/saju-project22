@@ -764,7 +764,7 @@
       '<div class="k">만족하셨다면</div>' +
       '<div class="t">찐 정밀 전문분석지<br><b>30P · 60P · 100P</b></div>' +
       '<p>여기까지는 여덟 글자의 첫 장입니다. 월별 길흉, 귀인의 얼굴, 위기를 피하는 달, 평생 재물의 그릇까지 — 정밀 분석지가 이어집니다.</p>' +
-      '<a href="https://22jutimes.com/order.html" target="_blank" rel="noopener">✨ 30P · 60P · 100P 정밀분석 보러가기</a>' +
+      '<a href="' + orderHref() + '" target="_blank" rel="noopener">✨ 30P · 60P · 100P 정밀분석 보러가기</a>' +
       '<button type="button" class="fp-cta__more" data-fp-pricing>요금제 3종 나란히 보기 →</button>' +
       '<div class="p">30P 19,900원 · 60P 29,900원 · 100P 49,900원</div></div>';
   }
@@ -884,6 +884,51 @@
    *   ① 타고난 본성·속마음 ② 돈이 들어오고 새는 습관
    *   ③ 인간관계·연애 스타일 ④ 2027년 가장 큰 변화 → 끊고 정밀 분석지로 직행
    * ================================================================== */
+  /* ── 매니저 추천인(?ref=아이디) — 유입을 30일 기억하고 주문 링크까지 그대로 넘긴다 ──
+     4P 지면은 news.22jutimes.com 해시 라우터 안쪽(iframe)이나 새 창에서 열려
+     location.search 가 비어 있을 수 있어, 저장된 값(localStorage)까지 함께 본다. */
+  var REF_KEY = 'aura_ref', REF_KEEP = 30 * 24 * 60 * 60 * 1000;
+  function refValid(v) { return !!v && /^[A-Za-z0-9_.-]{1,32}$/.test(v); }
+  function refStored() {
+    try {
+      var s = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
+      if (s && refValid(s.id) && (Date.now() - (s.at || 0)) < REF_KEEP) return s.id;
+    } catch (e) { /* 저장소를 못 쓰는 브라우저는 주소의 ref만 쓴다 */ }
+    return '';
+  }
+  function currentRef() {
+    try {
+      var q = (new URLSearchParams(window.location.search || '').get('ref') || '').trim();
+      if (refValid(q)) {
+        try { localStorage.setItem(REF_KEY, JSON.stringify({ id: q, at: Date.now() })); } catch (e) {}
+        return q;
+      }
+    } catch (e) {}
+    return refStored();
+  }
+  function withRef(url) {
+    var id = currentRef();
+    if (!id) return url;
+    try {
+      var u = new URL(url, window.location.href);
+      u.searchParams.set('ref', id);
+      return u.toString();
+    } catch (e) {
+      return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'ref=' + encodeURIComponent(id);
+    }
+  }
+  function patchRefLinks(scope) {
+    if (!currentRef()) return;
+    var root = scope || document;
+    if (!root.querySelectorAll) return;
+    var as = root.querySelectorAll('a[href]');
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], href = a.getAttribute('href') || '';
+      if (/^https?:\/\/(www\.)?22jutimes\.com(\/|$)/i.test(href)) a.setAttribute('href', withRef(href));
+    }
+  }
+  window.fpRef = currentRef;
+
   var ORDER_URL = 'https://22jutimes.com/order.html';
   var ORDER_QS = '';
 
@@ -899,7 +944,7 @@
     q.set('cal', inp.calendar === 'lunar' ? (inp.lunarLeap ? 'lunar-leap' : 'lunar') : 'solar');
     return q.toString();
   }
-  function orderHref() { return ORDER_URL + (ORDER_QS ? '?' + ORDER_QS : ''); }
+  function orderHref() { return withRef(ORDER_URL + (ORDER_QS ? '?' + ORDER_QS : '')); }
   window.fpOrderHref = orderHref;
   window.goReport = function () { window.open(orderHref(), '_blank', 'noopener'); };
 
@@ -1224,6 +1269,16 @@
     window.openKakaoAndUnlock = go;   // 지면에 남아 있는 inline onclick 대비
     ensureForm();
     renderPricing();
+    /* 지면에 박힌 22jutimes.com 링크(상단 바·CTA)에도 추천인을 붙인다 */
+    patchRefLinks();
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/^https?:\/\/(www\.)?22jutimes\.com(\/|$)/i.test(href)) return;
+      var next = withRef(href);
+      if (next !== href) a.setAttribute('href', next);
+    }, true);
     var p = readParams();
     if (p) {
       fillForm(p);
