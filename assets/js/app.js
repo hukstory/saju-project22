@@ -28,26 +28,6 @@ const IMG = (name)=>{
   return `assets/img/${n}.webp`;                                   /* 기존 사진·일러스트 */
 };
 const ORDER = 'https://22jutimes.com/order.html';
-/* ---------- 매니저 추천인(?ref=아이디) ----------
-   ?ref= 는 30일 저장하고, 4P(iframe·새 창)·주문 링크까지 그대로 실어 보낸다. */
-const REF_KEY = 'aura_ref';
-function jwRef(){
-  try{
-    const q = (new URLSearchParams(location.search).get('ref') || '').trim();
-    if (/^[A-Za-z0-9_.-]{1,32}$/.test(q)){
-      try{ localStorage.setItem(REF_KEY, JSON.stringify({id:q, at:Date.now()})); }catch(e){}
-      return q;
-    }
-    const s = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
-    if (s && s.id && Date.now() - (s.at || 0) < 30*24*60*60*1000) return s.id;
-  }catch(e){}
-  return '';
-}
-function refUrl(url){
-  const id = jwRef(); if (!id) return url;
-  try{ const u = new URL(url, location.href); u.searchParams.set('ref', id); return u.toString(); }
-  catch(e){ return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'ref=' + encodeURIComponent(id); }
-}
 
 /* ---------- 유틸 ---------- */
 const $  = (s,r)=> (r||document).querySelector(s);
@@ -974,9 +954,7 @@ function viewFree(){
 /* ---------- 4P 뷰어 (무료 4장 · 내 사주로 바로) ---------- */
 const FOURP = { file:'4p/04.html', title:'내 사주 4장' };
 function view4P(){
-  /* 추천인(?ref=)은 iframe 주소에도 실어 4P 지면이 직접 읽게 한다 */
-  const ref = jwRef();
-  const src = FOURP.file + (window.__fourpQuery ? '?' + window.__fourpQuery + (ref ? '&ref=' + encodeURIComponent(ref) : '') : (ref ? '?ref=' + encodeURIComponent(ref) : ''));
+  const src = FOURP.file + (window.__fourpQuery ? '?' + window.__fourpQuery : '');
   return `
   <div class="fourp-head">
     <div class="kicker">FREE · 4P 맛보기</div>
@@ -1079,8 +1057,7 @@ function bind4P(root){
     if (time){ const t = time.split(':'); q.set('t', t[0] + t[1]); } else q.set('u', '1');
     lastFourpQuery = q.toString();
     window.__fourpQuery = lastFourpQuery;
-    const fourpQ = lastFourpQuery + (jwRef() ? '&ref=' + encodeURIComponent(jwRef()) : '');
-    if (frame) frame.src = frame.getAttribute('src').split('?')[0] + '?' + fourpQ;
+    if (frame) frame.src = frame.getAttribute('src').split('?')[0] + '?' + lastFourpQuery;
     /* 주문 링크는 order.html 이 읽는 형식으로 따로 만든다(?name&birth&time&gender&cal) */
     const oq = new URLSearchParams();
     if (name) oq.set('name', name);
@@ -1088,10 +1065,10 @@ function bind4P(root){
     oq.set('time', time ? time : '모름');
     oq.set('gender', gender === '남' ? '남' : '여');
     oq.set('cal', cal === 'lunar' ? 'lunar' : 'solar');
-    const orderUrl = refUrl(ORDER + '?' + oq.toString());
+    const orderUrl = ORDER + '?' + oq.toString();
     const open = $('#fourpOpen', root), pr = $('#fourpPrint', root), od = $('#fourpOrder', root);
-    if (open) open.href = open.getAttribute('href').split('?')[0] + '?' + fourpQ;
-    if (pr) pr.href = pr.getAttribute('href').split('?')[0] + '?' + fourpQ;
+    if (open) open.href = open.getAttribute('href').split('?')[0] + '?' + lastFourpQuery;
+    if (pr) pr.href = pr.getAttribute('href').split('?')[0] + '?' + lastFourpQuery;
     if (od) od.href = orderUrl;
     if (note) note.innerHTML = '<b>내 여덟 글자로 다시 계산했습니다.</b> 아래 지면에서 1장부터 읽어 보세요.';
     if (frame) setTimeout(()=>{ try{ frame.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }, 300);
