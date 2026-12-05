@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명사주 정운 · 아이 진로·학습·적성 리포트</title>
+<meta name="description" content="아이의 사주 여덟 글자로 타고난 기질, 두뇌 스타일, 추천 학습법, 문·이과·예체능·공학 적성 TOP 4, 부모 소통 처방을 풀어 드립니다">
+<link rel="stylesheet" href="jw-theme.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true"><span>學</span><b>정운</b></div>
+      <h1 class="brand-title">운명사주 정운 · <em>아이 진로·학습·적성</em> 리포트</h1>
+    </div>
+    <p class="brand-sub">아이의 타고난 기질과 두뇌 스타일을 읽어, 학습법·적성·부모의 말 걸기까지 구체적으로 안내합니다.</p>
+  </header>
+
+  <section class="panel" id="inputPanel">
+    <h2 class="panel-title"><span class="dot"></span>아이의 사주 정보<span class="tag">진로 · 적성</span></h2>
+    <p class="panel-lead">아이의 <b>생년월일시</b>로 사주 여덟 글자를 계산합니다. 학년 구분을 고르면 같은 기질도 <b>지금 시기에 맞는 언어</b>로 풀어 드려요.</p>
+
+    <form id="kidsForm" autocomplete="off">
+      <div class="form-row">
+        <div class="field wide">
+          <label for="fName">아이 이름 <span class="opt">(보고서에 그대로 부릅니다)</span></label>
+          <input type="text" id="fName" name="name" placeholder="예) 지훈" maxlength="20">
+        </div>
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="seg" role="group" aria-label="성별">
+            <button type="button" class="seg-btn" data-gender="남">남아</button>
+            <button type="button" class="seg-btn is-on" data-gender="여">여아</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">양력 / 음력</span>
+          <div class="seg" role="group" aria-label="역법">
+            <button type="button" class="seg-btn is-on" data-calendar="solar">양력</button>
+            <button type="button" class="seg-btn" data-calendar="lunar">음력</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field wide">
+          <label for="fYear">생년월일 <span class="opt">예: 2017 · 03 · 21</span></label>
+          <div class="date-group" role="group" aria-label="생년월일">
+            <input type="text" id="fYear" class="date-part date-part-y" inputmode="numeric" maxlength="4" placeholder="2017" aria-label="태어난 해">
+            <span class="date-unit">년</span>
+            <input type="text" id="fMonth" class="date-part" inputmode="numeric" maxlength="2" placeholder="03" aria-label="태어난 달">
+            <span class="date-unit">월</span>
+            <input type="text" id="fDay" class="date-part" inputmode="numeric" maxlength="2" placeholder="21" aria-label="태어난 날">
+            <span class="date-unit">일</span>
+          </div>
+        </div>
+        <div class="field wide">
+          <span class="label">출생 시각</span>
+          <div class="time-group">
+            <select id="fHour" aria-label="시"></select>
+            <span class="colon">:</span>
+            <select id="fMinute" aria-label="분"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row form-row-sub">
+        <label class="check" id="leapWrap" style="opacity:.45">
+          <input type="checkbox" id="fLeap" disabled><span class="box"></span><span class="check-text">윤달</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fNoHour"><span class="box"></span><span class="check-text">출생 시각 모름</span>
+          <span class="hint">6글자로 계산</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fStdTime" checked><span class="box"></span><span class="check-text">표준시 보정</span>
+          <span class="hint">서울 경도 진태양시</span>
+        </label>
+      </div>
+
+      <div style="margin-top:22px">
+        <span class="label" style="font-size:12.5px;font-weight:600;color:var(--ink-2)">학년 구분</span>
+        <div class="opt-grid cols-3" role="radiogroup" aria-label="학년 구분" style="margin-top:8px">
+          <button type="button" class="opt-card is-on" data-value="child" role="radio" aria-checked="true">
+            <span class="ico">🧸</span><b>유아 · 초등</b><em>놀이와 습관이 공부의 뿌리</em>
+          </button>
+          <button type="button" class="opt-card" data-value="teen" role="radio" aria-checked="false">
+            <span class="ico">📚</span><b>중 · 고등</b><em>진로와 시험, 자기주도</em>
+          </button>
+          <button type="button" class="opt-card" data-value="youth" role="radio" aria-checked="false">
+            <span class="ico">🎓</span><b>대학생 · 청년</b><em>전공과 자립, 사회 진입</em>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-gold" id="btnRun">아이 적성 분석하기</button>
+        <button type="button" class="btn-ghost" id="btnReset">입력 초기화</button>
+      </div>
+      <p class="form-error" id="formError" hidden></p>
+      <p class="form-note">만세력(萬歲曆) 기준 60갑자 · 오행 · 십성 · 용신을 실제 계산합니다. 결과는 아이를 이해하는 참고 자료이며, 재능은 언제든 자랄 수 있습니다.</p>
+    </form>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <footer class="site-foot">
+    <p class="foot-brand">© 운명사주 정운 · 정운타임즈</p>
+    <p>아이 진로·학습·적성 리포트 — 사주 계산 엔진: korean-saju 0.3.0 (KASI 음양력·24절기) 로직 이식</p>
+    <p class="foot-note-tiny">※ 본 리포트는 전통 명리학을 교육적으로 해석한 참고 자료입니다. 아이의 적성은 경험과 환경으로 계속 자라며, 어떤 결과도 아이를 규정하지 않습니다.</p>
+  </footer>
+</div>
+<div class="to-top" id="toTop" aria-hidden="true">↑</div>
+
+<script src="saju-data.js"></script>
+<script src="saju-engine.js"></script>
+<script src="jw-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

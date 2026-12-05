@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명사주 정운 · 12신살·귀인·인간관계 처세술</title>
+<meta name="description" content="내 사주의 12신살과 천을귀인·문창·역마·화개·도화·백호·괴강을 현대적으로 해석하고, 나를 돕는 귀인과 조심할 관계 패턴, 처세 전략을 안내합니다">
+<link rel="stylesheet" href="jw-theme.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true"><span>神</span><b>정운</b></div>
+      <h1 class="brand-title">운명사주 정운 · <em>12신살·귀인·인간관계</em> 처세술</h1>
+    </div>
+    <p class="brand-sub">타고난 신살(神殺)을 두려워하지 말고 씁니다 — 귀인을 알아보고, 조심할 관계를 미리 알고, 처세의 기술을 세웁니다.</p>
+  </header>
+
+  <section class="panel" id="inputPanel">
+    <h2 class="panel-title"><span class="dot"></span>내 사주 정보 입력<span class="tag">신살 · 처세</span></h2>
+    <p class="panel-lead">태어난 <b>년·월·일·시</b>로 12신살과 특수 신살을 계산합니다. 신살은 ‘나쁜 운’이 아니라 <b>성향과 관계의 패턴</b>으로 읽습니다.</p>
+
+    <form id="ssForm" autocomplete="off">
+      <div class="form-row">
+        <div class="field wide">
+          <label for="fName">이름 <span class="opt">(보고서에 그대로 부릅니다)</span></label>
+          <input type="text" id="fName" name="name" placeholder="예) 김하늘" maxlength="20">
+        </div>
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="seg" role="group" aria-label="성별">
+            <button type="button" class="seg-btn" data-gender="남">남성</button>
+            <button type="button" class="seg-btn is-on" data-gender="여">여성</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">양력 / 음력</span>
+          <div class="seg" role="group" aria-label="역법">
+            <button type="button" class="seg-btn is-on" data-calendar="solar">양력</button>
+            <button type="button" class="seg-btn" data-calendar="lunar">음력</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field wide">
+          <label for="fYear">생년월일 <span class="opt">예: 1985 · 06 · 14</span></label>
+          <div class="date-group" role="group" aria-label="생년월일">
+            <input type="text" id="fYear" class="date-part date-part-y" inputmode="numeric" maxlength="4" placeholder="1985" aria-label="태어난 해">
+            <span class="date-unit">년</span>
+            <input type="text" id="fMonth" class="date-part" inputmode="numeric" maxlength="2" placeholder="06" aria-label="태어난 달">
+            <span class="date-unit">월</span>
+            <input type="text" id="fDay" class="date-part" inputmode="numeric" maxlength="2" placeholder="14" aria-label="태어난 날">
+            <span class="date-unit">일</span>
+          </div>
+        </div>
+        <div class="field wide">
+          <span class="label">출생 시각</span>
+          <div class="time-group">
+            <select id="fHour" aria-label="시"></select>
+            <span class="colon">:</span>
+            <select id="fMinute" aria-label="분"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row form-row-sub">
+        <label class="check" id="leapWrap" style="opacity:.45">
+          <input type="checkbox" id="fLeap" disabled><span class="box"></span><span class="check-text">윤달</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fNoHour"><span class="box"></span><span class="check-text">출생 시각 모름</span>
+          <span class="hint">6글자로 계산</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fStdTime" checked><span class="box"></span><span class="check-text">표준시 보정</span>
+          <span class="hint">서울 경도 진태양시</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-gold" id="btnRun">신살·귀인 분석하기</button>
+        <button type="button" class="btn-ghost" id="btnReset">입력 초기화</button>
+      </div>
+      <p class="form-error" id="formError" hidden></p>
+      <p class="form-note">12신살은 일지(日支)를 기준으로 계산합니다. 명리학의 신살은 단독으로 길흉을 정하지 않고 원국의 십성·용신과 함께 해석해야 정확합니다.</p>
+    </form>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <footer class="site-foot">
+    <p class="foot-brand">© 운명사주 정운 · 정운타임즈</p>
+    <p>12신살·귀인·인간관계 처세술 — 사주 계산 엔진: korean-saju 0.3.0 (KASI 음양력·24절기) 로직 이식</p>
+    <p class="foot-note-tiny">※ 본 리포트는 전통 명리학의 신살론을 현대적으로 해석한 참고 자료입니다. 사람은 신살로 규정되지 않으며, 관계는 언제나 선택과 노력으로 달라집니다.</p>
+  </footer>
+</div>
+<div class="to-top" id="toTop" aria-hidden="true">↑</div>
+
+<script src="saju-data.js"></script>
+<script src="saju-engine.js"></script>
+<script src="jw-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

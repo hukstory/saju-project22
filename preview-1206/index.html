@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D1526">
+<title>정운 프로그램 체험실 · 9종 테스트 (2026.12.06)</title>
+<meta name="description" content="운명사주 정운 신규·고도화 사주 프로그램 9종 테스트 페이지">
+<style>
+  :root{
+    --navy:#0d1526; --navy-2:#101a2e; --bg:#080c15;
+    --gold:#d4af37; --gold-soft:#e8ce87; --gold-deep:#a8862b;
+    --ink:#ece9e2; --ink-2:#c9c6bd; --muted:#939aa8; --muted-2:#6d7482;
+    --line:rgba(212,175,55,.20); --line-soft:rgba(255,255,255,.08);
+    --panel:rgba(255,255,255,.032); --panel-2:rgba(255,255,255,.055);
+    --r:18px;
+    --serif:"Batang","Nanum Myeongjo","Noto Serif KR",serif;
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; color:var(--ink); font-family:var(--sans);
+    font-size:15px; line-height:1.66; letter-spacing:-.012em;
+    background:
+      radial-gradient(1000px 520px at 50% -12%, #17223a 0%, rgba(13,21,38,0) 64%),
+      radial-gradient(900px 620px at 100% 6%, rgba(212,175,55,.09) 0%, rgba(13,21,38,0) 62%),
+      radial-gradient(700px 520px at 0% 60%, rgba(72,96,148,.10) 0%, rgba(8,12,21,0) 62%),
+      var(--bg);
+    background-attachment:fixed;
+    padding:0 0 calc(34px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* ───── header ───── */
+  header{padding:calc(26px + env(safe-area-inset-top)) 0 22px;text-align:center}
+  .seal{
+    width:56px;height:56px;margin:0 auto 14px;border-radius:14px;
+    border:1.5px solid rgba(212,175,55,.62);
+    background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(212,175,55,.03));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:22px;letter-spacing:.06em;color:var(--gold-soft);
+    box-shadow:0 0 0 4px rgba(212,175,55,.05), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .eyebrow{font-size:11px;letter-spacing:.30em;color:var(--gold);text-transform:uppercase;margin:0 0 8px}
+  h1{
+    font-family:var(--serif);font-weight:600;margin:0 0 10px;
+    font-size:clamp(24px,6.4vw,32px);letter-spacing:-.02em;line-height:1.3;
+    background:linear-gradient(180deg,#fff7e2 0%,#e9d9a8 55%,#d4af37 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin:0;color:var(--muted);font-size:13px}
+  .sub b{color:var(--ink-2);font-weight:600}
+  .hint{
+    margin:18px auto 0;max-width:560px;
+    display:flex;gap:9px;align-items:flex-start;text-align:left;
+    padding:12px 14px;border:1px solid var(--line-soft);border-radius:12px;
+    background:var(--panel);font-size:12.5px;color:var(--ink-2);line-height:1.6;
+  }
+  .hint i{font-style:normal;color:var(--gold);font-size:14px;line-height:1.35}
+
+  /* ───── section ───── */
+  section{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;padding:0 2px}
+  .sec-head h2{
+    font-family:var(--serif);font-size:16px;font-weight:600;margin:0;
+    color:var(--gold-soft);letter-spacing:.01em;
+  }
+  .sec-head span{font-size:11px;color:var(--muted-2);letter-spacing:.12em}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(212,175,55,0))}
+
+  /* ───── cards ───── */
+  .cards{display:grid;gap:12px}
+  @media (min-width:720px){ .cards{grid-template-columns:1fr 1fr} }
+
+  .card{
+    position:relative; border:1px solid var(--line-soft); border-radius:var(--r);
+    background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    padding:16px 16px 14px; transition:border-color .18s,transform .18s,background .18s;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;
+    background:radial-gradient(420px 140px at 12% -20%,rgba(212,175,55,.10),transparent 70%);
+  }
+  .card:active{transform:scale(.994)}
+  .card.feature{border-color:var(--line);background:linear-gradient(165deg,rgba(212,175,55,.10),rgba(255,255,255,.02))}
+
+  .card-top{display:flex;align-items:center;gap:11px;position:relative}
+  .icon{
+    flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:20px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);
+  }
+  .card.feature .icon{background:rgba(212,175,55,.13);border-color:rgba(212,175,55,.34)}
+  .titles{min-width:0}
+  .t1{font-size:14.5px;font-weight:650;color:#f4efe4;letter-spacing:-.015em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .t2{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .ord{
+    font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--gold);
+    border:1px solid rgba(212,175,55,.36);border-radius:5px;padding:1px 5px;line-height:1.5;
+  }
+  .desc{margin:10px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+  .desc em{font-style:normal;color:var(--gold-soft)}
+
+  /* stretched link */
+  .open{position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+  .open:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .foot{
+    position:relative;z-index:2;margin-top:12px;padding-top:11px;
+    border-top:1px solid rgba(255,255,255,.06);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .go{
+    display:inline-flex;align-items:center;gap:6px;pointer-events:none;
+    font-size:12px;font-weight:650;color:#20180a;
+    background:linear-gradient(180deg,#e6c766,#c9a233);
+    border-radius:9px;padding:8px 13px;min-height:38px;
+    box-shadow:0 1px 0 rgba(255,255,255,.28) inset, 0 4px 14px rgba(212,175,55,.16);
+  }
+  .link2{
+    font-size:11.5px;color:var(--muted);border-bottom:1px dotted rgba(147,154,168,.45);
+    padding:8px 2px;position:relative;z-index:2;min-height:34px;display:inline-flex;align-items:center;
+  }
+  .link2:active{color:var(--gold-soft)}
+  .tag{
+    font-size:10px;letter-spacing:.04em;color:var(--gold-soft);
+    border:1px solid rgba(212,175,55,.28);background:rgba(212,175,55,.08);
+    border-radius:20px;padding:2px 8px;
+  }
+
+  /* ───── master code box ───── */
+  .codebox{
+    position:relative;z-index:2;margin-top:12px;
+    border:1px dashed rgba(212,175,55,.42);border-radius:12px;
+    background:rgba(212,175,55,.055);padding:11px 12px;
+  }
+  .codebox .lab{font-size:10.5px;letter-spacing:.10em;color:var(--gold);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+  .coderow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:15px;font-weight:700;letter-spacing:.06em;color:#fff6dd;
+    background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.10);
+    border-radius:8px;padding:8px 11px;flex:1 1 190px;min-width:0;
+    user-select:all;-webkit-user-select:all;white-space:nowrap;overflow-x:auto;
+  }
+  .copy{
+    appearance:none;border:1px solid rgba(212,175,55,.46);background:rgba(212,175,55,.14);
+    color:var(--gold-soft);font-family:var(--sans);font-size:12px;font-weight:650;
+    border-radius:8px;padding:0 13px;min-height:40px;min-width:76px;cursor:pointer;
+  }
+  .copy:active{background:rgba(212,175,55,.26)}
+  .copy.done{background:rgba(120,190,140,.20);border-color:rgba(120,190,140,.55);color:#bfe6c8}
+  .steps{margin:9px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--muted);line-height:1.75;counter-reset:s}
+  .steps li{display:flex;gap:7px}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    flex:none;width:16px;height:16px;margin-top:2.5px;border-radius:50%;
+    background:rgba(212,175,55,.18);color:var(--gold-soft);
+    font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .steps b{color:var(--ink-2);font-weight:600}
+
+  /* ───── footer ───── */
+  footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-soft);text-align:center}
+  .note{font-size:11.5px;color:var(--muted-2);line-height:1.8;margin:0}
+  .note b{color:var(--muted);font-weight:600}
+  .home{
+    display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    font-size:12px;color:var(--gold-soft);border:1px solid rgba(212,175,55,.28);
+    border-radius:999px;padding:9px 16px;background:rgba(212,175,55,.06);
+  }
+  .stamp{font-family:var(--serif);color:rgba(212,175,55,.55);font-size:11px;letter-spacing:.28em;margin-top:18px}
+
+  /* ───── toast ───── */
+  #toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    background:rgba(18,26,42,.96);border:1px solid rgba(212,175,55,.42);color:#f6efdc;
+    font-size:12.5px;padding:11px 16px;border-radius:11px;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;z-index:99;max-width:88vw;text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="seal" aria-hidden="true">정운</div>
+    <p class="eyebrow">Program Preview</p>
+    <h1>9종 프로그램 체험실</h1>
+    <p class="sub">2026.12.06 토 · <b>대표님 검수용</b> 임시 페이지</p>
+    <div class="hint">
+      <i>☞</i>
+      <div>카드를 한 번 누르면 바로 실행되고, <b>샘플 사주(김하늘·1993.5.15)</b>로 결과까지 자동으로 나옵니다. 폰에서 그대로 눌러 보세요.</div>
+    </div>
+  </header>
+
+  <!-- ───────── 2차 6종 ───────── -->
+  <section>
+    <div class="sec-head">
+      <h2>2차 펀딩 · 6종</h2><span>SECOND WAVE</span><div class="rule"></div>
+    </div>
+
+    <div class="cards">
+
+      <!-- 1. 궁합 4모드 -->
+      <article class="card feature">
+        <a class="open" href="./gunghap/" aria-label="2인 정밀 궁합 프로그램 열기"></a>
+        <div class="card-top">
+          <div class="icon">💑</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">01</span>2인 정밀 궁합 <span class="tag">4모드</span></div>
+            <div class="t2">연인·썸 / 부부·재혼 / 부모·자녀 / 동업·동료</div>
+          </div>
+        </div>
+        <p class="desc">같은 두 사람이라도 <em>관계의 자리를 바꾸면</em> 점수판·지표·조언이 전부 달라집니다. 모드를 골라 네 번 비교해 보세요.</p>
+
+        <div class="codebox">
+          <div class="lab">🔑 대표님 테스트용 마스터 코드</div>
+          <div class="coderow">
+            <code class="code" id="masterCode">GH-9999-9999-9999</code>
+            <button class="copy" id="copyBtn" type="button" data-copy="GH-9999-9999-9999">복사</button>
+          </div>
+          <ol class="steps">
+            <li><b>복사</b>를 누르고 카드를 눌러 프로그램을 엽니다.</li>
+            <li>잠금 화면에 코드를 <b>붙여넣고 열기</b> — 이 폰에서는 한 번만 하면 계속 열립니다.</li>
+            <li>이름 두 개와 생년월일시를 넣으면 4모드 결과가 나옵니다.</li>
+          </ol>
+        </div>
+
+        <div class="foot">
+          <span class="go">궁합 프로그램 열기 →</span>
+        </div>
+      </article>
+
+      <!-- 2. 연애 -->
+      <article class="card">
+        <a class="open" href="./love/?demo=1" aria-label="연애·결혼·인연 타이밍 열기"></a>
+        <div class="card-top">
+          <div class="icon">💗</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">02</span>연애·결혼 인연 타이밍</div>
+            <div class="t2">언제, 누구에게 마음이 열리는가</div>
+          </div>
+        </div>
+        <p class="desc">배우자 자리·도화·홍염으로 보는 <em>인연이 들어오는 달</em>과 헤어짐의 신호, 결혼 적기까지.</p>
+        <div class="foot">
+          <span class="go">샘플로 바로 보기 →</span>
+          <a class="link2" href="./love/">직접 입력해서 해보기</a>
+        </div>
+      </article>
+
+      <!-- 3. 아이 -->
+      <article class="card">
+        <a class="open" href="./kids/?demo=1" aria-label="아이 진로·학습·적성 리포트 열기"></a>
+        <div class="card-top">
+          <div class="icon">🎓</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">03</span>아이 진로·학습·적성</div>
+            <div class="t2">이 아이는 무엇으로 살아나는가</div>
+          </div>
+        </div>
+        <p class="desc">십성·오행으로 읽는 <em>공부 방식과 적성</em>, 부모가 조심할 말과 진로의 갈림길.</p>
+        <div class="foot">
+          <span class="go">샘플로 바로 보기 →</span>
+          <a class="link2" href="./kids/">직접 입력해서 해보기</a>
+        </div>
+      </article>
+
+      <!-- 4. 건강 -->
+      <article class="card">
+        <a class="open" href="./health/?demo=1" aria-label="오행 건강·체질·멘탈 케어 열기"></a>
+        <div class="card-top">
+          <div class="icon">🌿</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">04</span>오행 건강·체질·멘탈</div>
+            <div class="t2">어디가 먼저 지치는 몸인가</div>
+          </div>
+        </div>
+        <p class="desc">오행의 과부족으로 보는 <em>약한 장부·체질</em>과 계절별 컨디션, 멘탈이 흔들리는 시기.</p>
+        <div class="foot">
+          <span class="go">샘플로 바로 보기 →</span>
+          <a class="link2" href="./health/">직접 입력해서 해보기</a>
+        </div>
+      </article>
+
+      <!-- 5. 풍수 -->
+      <article class="card">
+        <a class="open" href="./fengshui/?demo=1" aria-label="풍수·이사·공간 개운 가이드 열기"></a>
+        <div class="card-top">
+          <div class="icon">🏠</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">05</span>풍수·이사·공간 개운</div>
+            <div class="t2">집과 자리가 사람을 밀어주는 법</div>
+          </div>
+        </div>
+        <p class="desc">방위·택일·물건의 자리로 보는 <em>이사 방향과 집의 기운</em>, 지금 사는 집에서 바꿀 것.</p>
+        <div class="foot">
+          <span class="go">샘플로 바로 보기 →</span>
+          <a class="link2" href="./fengshui/">직접 입력해서 해보기</a>
+        </div>
+      </article>
+
+      <!-- 6. 신살 -->
+      <article class="card">
+        <a class="open" href="./sinsal/?demo=1" aria-label="12신살·귀인·인간관계 처세술 열기"></a>
+        <div class="card-top">
+          <div class="icon">🕯</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">06</span>12신살·귀인·인간관계</div>
+            <div class="t2">누가 내 편이 되고, 누가 나를 비트는가</div>
+          </div>
+        </div>
+        <p class="desc">신살과 귀인으로 읽는 <em>인간관계의 지도</em> — 가까이 둘 사람, 거리를 둘 사람.</p>
+        <div class="foot">
+          <span class="go">샘플로 바로 보기 →</span>
+          <a class="link2" href="./sinsal/">직접 입력해서 해보기</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────── 3차 3종 ───────── -->
+  <section>
+    <div class="sec-head">
+      <h2>3차 신규 · 3종</h2><span>THIRD WAVE</span><div class="rule"></div>
+    </div>
+
+    <div class="cards">
+
+      <!-- 7. 택일 -->
+      <article class="card">
+        <a class="open" href="./taegil/" aria-label="택일 캘린더 열기"></a>
+        <div class="card-top">
+          <div class="icon">📅</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">07</span>택일 캘린더</div>
+            <div class="t2">좋은 날을 골라 주는 개운 달력</div>
+          </div>
+        </div>
+        <p class="desc">이사·계약·개업·수술·고백 — <em>무엇을 하는 날인지</em> 정하면 그 달의 길일을 짚어 줍니다.</p>
+        <div class="foot">
+          <span class="go">택일 캘린더 열기 →</span>
+        </div>
+      </article>
+
+      <!-- 8. 성명학 -->
+      <article class="card">
+        <a class="open" href="./naming/" aria-label="성명학 작명 분석기 열기"></a>
+        <div class="card-top">
+          <div class="icon">✍️</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">08</span>성명학·작명 분석</div>
+            <div class="t2">이름이 부르는 운</div>
+          </div>
+        </div>
+        <p class="desc">사격·수리·한자 획수의 <em>길흉 점수</em>와 사주에 맞는 이름 방향, 개명 후보 비교까지.</p>
+        <div class="foot">
+          <span class="go">성명학 열기 →</span>
+        </div>
+      </article>
+
+      <!-- 9. 재물 -->
+      <article class="card">
+        <a class="open" href="./wealth/" aria-label="재물·사업·직업 적성 열기"></a>
+        <div class="card-top">
+          <div class="icon">💼</div>
+          <div class="titles">
+            <div class="t1"><span class="ord">09</span>재물·사업·직업 적성</div>
+            <div class="t2">돈이 들어오는 구조</div>
+          </div>
+        </div>
+        <p class="desc">재성·관성·식상으로 보는 <em>벌이의 방식</em>과 사업 적성, 돈이 새는 달과 모이는 달.</p>
+        <div class="foot">
+          <span class="go">재물 적성 열기 →</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">
+      <b>정식 오픈 전 검수용 페이지</b>입니다. 결과는 서버에 저장되지 않고 이 기기 브라우저 안에서만 계산됩니다.<br>
+      마스터 코드가 화면에 보이므로 이 주소는 외부에 공유하지 마세요.
+    </p>
+    <a class="home" href="https://news.22jutimes.com/">운명사주 정운타임즈 홈으로</a>
+    <div class="stamp">運命四柱 正運</div>
+  </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  var btn = document.getElementById('copyBtn');
+  if (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var text = btn.getAttribute('data-copy') || '';
+      var done = function () {
+        btn.classList.add('done');
+        btn.textContent = '복사됨';
+        toast('코드를 복사했어요 · 프로그램을 열어 붙여넣으세요');
+        setTimeout(function () { btn.classList.remove('done'); btn.textContent = '복사'; }, 2400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          if (fallbackCopy(text)) done(); else toast('복사가 막혔어요 · 코드를 길게 눌러 선택해 주세요');
+        });
+      } else if (fallbackCopy(text)) {
+        done();
+      } else {
+        toast('복사가 막혔어요 · 코드를 길게 눌러 선택해 주세요');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

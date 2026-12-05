@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명사주 정운 · 풍수·이사·공간 개운 가이드</title>
+<meta name="description" content="사주 용신으로 찾는 행운의 집 방향과 층수, 현관·거실·침실·책상 배치, 집안 개운 컬러와 소품, 피해야 할 배치">
+<link rel="stylesheet" href="jw-theme.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true"><span>宅</span><b>정운</b></div>
+      <h1 class="brand-title">운명사주 정운 · <em>풍수·이사·공간 개운</em> 가이드</h1>
+    </div>
+    <p class="brand-sub">내 사주의 용신(用神)으로 찾는 집의 방향·층·방배치 — 사는 공간이 사람의 기운을 바꿉니다.</p>
+  </header>
+
+  <section class="panel" id="inputPanel">
+    <h2 class="panel-title"><span class="dot"></span>내 사주와 집 정보<span class="tag">풍수 · 공간</span></h2>
+    <p class="panel-lead">태어난 <b>년·월·일·시</b>로 용신(用神)과 기신(忌神)을 계산하고, 지금 사는 <b>주거 형태</b>에 맞춰 배치를 제안합니다.</p>
+
+    <form id="fsForm" autocomplete="off">
+      <div class="form-row">
+        <div class="field wide">
+          <label for="fName">이름 <span class="opt">(보고서에 그대로 부릅니다)</span></label>
+          <input type="text" id="fName" name="name" placeholder="예) 김하늘" maxlength="20">
+        </div>
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="seg" role="group" aria-label="성별">
+            <button type="button" class="seg-btn" data-gender="남">남성</button>
+            <button type="button" class="seg-btn is-on" data-gender="여">여성</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">양력 / 음력</span>
+          <div class="seg" role="group" aria-label="역법">
+            <button type="button" class="seg-btn is-on" data-calendar="solar">양력</button>
+            <button type="button" class="seg-btn" data-calendar="lunar">음력</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field wide">
+          <label for="fYear">생년월일 <span class="opt">예: 1979 · 11 · 08</span></label>
+          <div class="date-group" role="group" aria-label="생년월일">
+            <input type="text" id="fYear" class="date-part date-part-y" inputmode="numeric" maxlength="4" placeholder="1979" aria-label="태어난 해">
+            <span class="date-unit">년</span>
+            <input type="text" id="fMonth" class="date-part" inputmode="numeric" maxlength="2" placeholder="11" aria-label="태어난 달">
+            <span class="date-unit">월</span>
+            <input type="text" id="fDay" class="date-part" inputmode="numeric" maxlength="2" placeholder="08" aria-label="태어난 날">
+            <span class="date-unit">일</span>
+          </div>
+        </div>
+        <div class="field wide">
+          <span class="label">출생 시각</span>
+          <div class="time-group">
+            <select id="fHour" aria-label="시"></select>
+            <span class="colon">:</span>
+            <select id="fMinute" aria-label="분"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row form-row-sub">
+        <label class="check" id="leapWrap" style="opacity:.45">
+          <input type="checkbox" id="fLeap" disabled><span class="box"></span><span class="check-text">윤달</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fNoHour"><span class="box"></span><span class="check-text">출생 시각 모름</span>
+          <span class="hint">6글자로 계산</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fStdTime" checked><span class="box"></span><span class="check-text">표준시 보정</span>
+          <span class="hint">서울 경도 진태양시</span>
+        </label>
+      </div>
+
+      <div style="margin-top:22px">
+        <span class="label" style="font-size:12.5px;font-weight:600;color:var(--ink-2)">주거 형태</span>
+        <div class="opt-grid cols-3" role="radiogroup" aria-label="주거 형태" style="margin-top:8px">
+          <button type="button" class="opt-card is-on" data-value="studio" role="radio" aria-checked="true">
+            <span class="ico">🚪</span><b>원룸 · 오피스텔</b><em>한 공간을 나눠 쓰는 집</em>
+          </button>
+          <button type="button" class="opt-card" data-value="apt" role="radio" aria-checked="false">
+            <span class="ico">🏢</span><b>아파트</b><em>향과 층이 중요한 집</em>
+          </button>
+          <button type="button" class="opt-card" data-value="house" role="radio" aria-checked="false">
+            <span class="ico">🏡</span><b>주택 · 매장</b><em>대문과 마당이 있는 집</em>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-gold" id="btnRun">공간 개운 분석하기</button>
+        <button type="button" class="btn-ghost" id="btnReset">입력 초기화</button>
+      </div>
+      <p class="form-error" id="formError" hidden></p>
+      <p class="form-note">용신(用神)은 사주에서 나에게 필요한 기운입니다. 이 리포트는 전통 풍수와 명리학을 현대 주거에 맞게 해석한 참고 자료이며, 구조 안전과 채광·환기를 우선해 적용해 주세요.</p>
+    </form>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <footer class="site-foot">
+    <p class="foot-brand">© 운명사주 정운 · 정운타임즈</p>
+    <p>풍수·이사·공간 개운 가이드 — 사주 계산 엔진: korean-saju 0.3.0 (KASI 음양력·24절기) 로직 이식</p>
+    <p class="foot-note-tiny">※ 본 리포트는 전통 풍수·명리학을 현대적으로 해석한 참고 자료입니다. 건축 구조·소방·안전 기준과 채광·환기를 언제나 우선해 주세요.</p>
+  </footer>
+</div>
+<div class="to-top" id="toTop" aria-hidden="true">↑</div>
+
+<script src="saju-data.js"></script>
+<script src="saju-engine.js"></script>
+<script src="jw-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

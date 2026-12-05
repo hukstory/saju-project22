@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정운 성명학 · 작명·네이밍 분석기 — 운명사주 정운</title>
+<meta name="description" content="한글 음령오행과 한자 4격(원격·형격·이격·정격), 내 사주 용신 보완까지 한 번에 보는 이름 감정·작명·상호 분석 프로그램.">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+  .cand-block { border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 14px 12px; background: rgba(255,255,255,.022); margin-bottom: 10px; }
+  .cand-block .cb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+  .cb-no { font-size: 11px; letter-spacing: .16em; color: var(--gold); }
+  .syl-edit { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 9px; }
+  .syl-edit .se { padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line-soft); background: rgba(8,13,23,.5); }
+  .se-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+  .se-syl { font-family: var(--serif); font-size: 19px; color: var(--ivory); }
+  .se-oh { font-size: 10px; color: var(--gold); }
+  .se select { padding: 6px 8px; font-size: 11.5px; }
+  .se .se-stroke { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+  .se .se-stroke input { padding: 5px 7px; font-size: 11.5px; text-align: center; }
+  .se .se-stroke span { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
+  .flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 2px; }
+  .flow .fl-node { padding: 7px 11px; border-radius: 9px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.03); text-align: center; }
+  .flow .fl-node b { display: block; font-family: var(--serif); font-size: 18px; color: var(--ivory); line-height: 1.1; }
+  .flow .fl-node span { font-size: 10px; color: var(--ink-3); }
+  .flow .fl-arrow { font-size: 11px; color: var(--gold); text-align: center; line-height: 1.25; white-space: nowrap; }
+  .flow .fl-arrow.bad { color: #d98b7a; }
+  .suseong { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
+  .su { padding: 12px 13px; border-radius: 10px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.03); }
+  .su .su-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .su .su-name { font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+  .su .su-num { font-size: 22px; font-weight: 800; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+  .su .su-grade { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+  .su .su-title { display: block; margin-top: 3px; font-size: 13px; font-weight: 700; color: var(--ivory); }
+  .su .su-desc { display: block; margin-top: 3px; font-size: 10.8px; color: var(--ink-3); line-height: 1.5; }
+  .g-dae { background: linear-gradient(135deg,#e8ce87,#d4af37); color: #1b2740; }
+  .g-gil { background: rgba(212,175,55,.22); color: #f0dca8; }
+  .g-jung { background: rgba(143,155,179,.2); color: #c8d0de; }
+  .g-hyung { background: rgba(201,104,90,.18); color: #f0b6aa; }
+  .palette { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw { width: 74px; }
+  .sw i { display: block; height: 46px; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); }
+  .sw span { display: block; margin-top: 4px; font-size: 10px; color: var(--ink-3); text-align: center; }
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw span { padding: 5px 10px; border-radius: 999px; border: 1px dashed rgba(212,175,55,.4); color: var(--gold-soft); font-size: 11.5px; }
+  .cand-card + .cand-card { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true"><span>名</span><b>정운</b></div>
+      <div>
+        <h1 class="brand-title">정운 성명학 · <em>작명 · 네이밍 분석기</em></h1>
+        <p class="brand-sub">음령오행(音靈五行) · 한자 4격(四格) · 내 사주 용신까지 한 번에</p>
+      </div>
+    </div>
+    <div class="head-right"><span class="head-tag">운명사주 정운 · 3차 프로그램</span></div>
+  </header>
+
+  <section class="panel input-card" id="inputPanel">
+    <h2 class="panel-title"><span class="dot"></span>무엇을 볼까요? <span class="pt-sub">이름 · 사주를 넣으면 점수와 이유가 나옵니다</span></h2>
+
+    <form id="nameForm" autocomplete="off">
+      <div class="form-grid">
+        <div class="field">
+          <span class="label">감정 모드</span>
+          <div class="mode-grid" role="group" aria-label="감정 모드" id="modeGrid">
+            <button type="button" class="purpose-btn is-on" data-mode="self">
+              <span class="pb-ico" aria-hidden="true">👤</span>
+              <span class="pb-name">본인 이름 감정</span>
+              <span class="pb-desc">지금 쓰는 이름의 기운과 보완점</span>
+            </button>
+            <button type="button" class="purpose-btn" data-mode="baby">
+              <span class="pb-ico" aria-hidden="true">👶</span>
+              <span class="pb-name">아기 이름 · 개명</span>
+              <span class="pb-desc">후보 3개까지 나란히 비교</span>
+            </button>
+            <button type="button" class="purpose-btn" data-mode="brand">
+              <span class="pb-ico" aria-hidden="true">🏢</span>
+              <span class="pb-name">상호 · 브랜드</span>
+              <span class="pb-desc">가게·채널·회사 이름 점검</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="fOwner">이름 <span class="opt">(사주 주인 — 결과에 호명)</span></label>
+            <input type="text" id="fOwner" placeholder="예) 이혁" maxlength="20">
+          </div>
+          <div class="field">
+            <span class="label">성별</span>
+            <div class="seg seg-wrap" role="group" aria-label="성별">
+              <button type="button" class="seg-btn" data-gender="남">남성</button>
+              <button type="button" class="seg-btn is-on" data-gender="여">여성</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">양력 / 음력</span>
+            <div class="seg seg-wrap" role="group" aria-label="역법">
+              <button type="button" class="seg-btn is-on" data-calendar="solar">양력</button>
+              <button type="button" class="seg-btn" data-calendar="lunar">음력</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fYear">생년월일</label>
+            <div class="date3">
+              <input type="text" id="fYear" inputmode="numeric" maxlength="4" placeholder="1980" aria-label="연도">
+              <input type="text" id="fMonth" inputmode="numeric" maxlength="2" placeholder="01" aria-label="월">
+              <input type="text" id="fDay" inputmode="numeric" maxlength="2" placeholder="22" aria-label="일">
+            </div>
+            <label class="opt" for="fLeap" id="leapWrap" hidden style="margin-top:6px"><input type="checkbox" id="fLeap"> 음력 윤달입니다</label>
+          </div>
+          <div class="field">
+            <label for="fHour">태어난 시각 <span class="opt">(모르면 그대로)</span></label>
+            <select id="fHour"><option value="unknown" selected>시각 모름 (시주 없이 계산)</option></select>
+          </div>
+        </div>
+
+        <div id="candArea"></div>
+      </div>
+
+      <p class="form-err" id="formErr" role="alert"></p>
+      <div class="form-foot" style="margin-top:16px">
+        <p class="form-note">한자 획수는 강희자전 <b>원획</b> 기준입니다. 표에 없는 한자는 획수를 직접 넣어 주세요.<br>이름·사주 정보는 이 브라우저 밖으로 나가지 않습니다.</p>
+        <button type="submit" class="btn-primary" style="width:auto;min-width:240px">이름 풀이 열기 →</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="result" hidden>
+    <div class="result-head" id="resultHead"></div>
+    <div id="candTabs"></div>
+    <div id="candPane"></div>
+    <section class="panel" id="comparePanel" hidden>
+      <h2 class="panel-title"><span class="dot"></span>후보 비교표 <span class="pt-sub">같은 기준으로 나란히</span></h2>
+      <div class="tbl-wrap" id="compareTbl"></div>
+      <p class="note">총점 = 음령오행 흐름 30 + 4격 수리 40 + 사주 보완 30. 이름은 오래 부르는 것이니 점수 1~2점 차이보다 <b>부르기 편한 발음</b>과 <b>뜻</b>을 먼저 보세요.</p>
+    </section>
+    <section class="panel" id="sajuPanel"></section>
+    <section class="panel" id="advicePanel"></section>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <button type="button" class="btn-ghost" id="btnPrint">🖨 이 풀이 인쇄 · PDF로 저장</button>
+      <button type="button" class="btn-ghost" id="btnAgain">↺ 다른 이름으로 다시 보기</button>
+    </div>
+  </main>
+
+    <div class="app-nav" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-right:4px">정운 3차 프로그램</span><span class="chip chip-gold">✍️ 성명학</span><a class="btn-mini" href="../taegil/index.html" style="text-decoration:none">📅 택일 캘린더</a><a class="btn-mini" href="../wealth/index.html" style="text-decoration:none">💼 재물 적성</a></div>
+  <footer class="app-foot">
+    <div><div class="af-brand">正運 · 운명사주 정운<small>사주 리포트 · 2인 궁합 · 성명학</small></div></div>
+    <p>성명학은 전통 음령오행·수리(數理)를 참고한 이름 안내입니다. 개명·출생신고 등 법적 절차는 가정법원·주민센터 안내를 따르세요.<br>© 운명사주 정운 · 제이투포커스</p>
+  </footer>
+</div>
+
+<script src="assets/manse.js"></script>
+<script src="assets/common.js"></script>
+<script src="hanja.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

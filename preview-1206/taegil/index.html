@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정운 택일 · 개운 캘린더 — 운명사주 정운</title>
+<meta name="description" content="내 사주 일간·용신에 맞춘 2026~2027 길일·길시 달력. 이사·결혼·개업·계약·시험·여행 날짜를 만세력으로 골라 드립니다.">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+  .cal-wrap { padding: 20px 18px 18px; }
+  .best-strip { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .best-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(212,175,55,.45); background: rgba(212,175,55,.1); color: var(--gold-soft);
+    font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--sans);
+  }
+  .best-pill small { color: var(--ink-3); font-weight: 500; font-size: 10.5px; }
+  .best-pill:hover { background: rgba(212,175,55,.2); }
+  .today-card { display: grid; grid-template-columns: 1.1fr 1.5fr; gap: 18px; }
+  .today-main { padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: rgba(212,175,55,.06); }
+  .today-date { font-family: var(--serif); font-size: 17px; color: var(--ivory); }
+  .today-ganji { font-family: var(--serif); font-size: 34px; color: var(--gold-soft); line-height: 1.1; margin: 6px 0 2px; }
+  .today-ganji small { font-family: var(--sans); font-size: 12px; color: var(--ink-3); margin-left: 8px; }
+  .today-line { font-size: 12.5px; color: var(--ink-2); }
+  @media (max-width: 860px) { .today-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true"><span>擇</span><b>정운</b></div>
+      <div>
+        <h1 class="brand-title">정운 택일 · <em>개운 캘린더</em></h1>
+        <p class="brand-sub">내 사주로 고르는 길일(吉日)·길시(吉時) — 2026~2027 만세력</p>
+      </div>
+    </div>
+    <div class="head-right"><span class="head-tag">운명사주 정운 · 3차 프로그램</span></div>
+  </header>
+
+  <section class="panel input-card" id="inputPanel">
+    <h2 class="panel-title"><span class="dot"></span>내 사주와 찾는 날 <span class="pt-sub">한 번 넣으면 24개월 달력이 열립니다</span></h2>
+
+    <form id="sajuForm" autocomplete="off">
+      <div class="form-grid">
+        <div class="row-3">
+          <div class="field">
+            <label for="fName">이름 <span class="opt">(부르는 이름)</span></label>
+            <input type="text" id="fName" name="name" placeholder="예) 이혁" maxlength="20">
+          </div>
+          <div class="field">
+            <span class="label">성별</span>
+            <div class="seg seg-wrap" role="group" aria-label="성별">
+              <button type="button" class="seg-btn" data-gender="남">남성</button>
+              <button type="button" class="seg-btn is-on" data-gender="여">여성</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">양력 / 음력</span>
+            <div class="seg seg-wrap" role="group" aria-label="역법">
+              <button type="button" class="seg-btn is-on" data-calendar="solar">양력</button>
+              <button type="button" class="seg-btn" data-calendar="lunar">음력</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fYear">생년월일</label>
+            <div class="date3">
+              <input type="text" id="fYear" inputmode="numeric" maxlength="4" placeholder="1980" aria-label="연도">
+              <input type="text" id="fMonth" inputmode="numeric" maxlength="2" placeholder="01" aria-label="월">
+              <input type="text" id="fDay" inputmode="numeric" maxlength="2" placeholder="22" aria-label="일">
+            </div>
+            <label class="opt" for="fLeap" id="leapWrap" hidden style="margin-top:6px">
+              <input type="checkbox" id="fLeap"> 음력 윤달입니다
+            </label>
+          </div>
+          <div class="field">
+            <label for="fHour">태어난 시각 <span class="opt">(모르면 그대로 두세요)</span></label>
+            <select id="fHour">
+              <option value="unknown" selected>시각 모름 (시주 없이 계산)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">무엇을 위해 날을 고르시나요?</span>
+          <div class="purpose-grid" role="group" aria-label="택일 목적" id="purposeGrid"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fYear2">처음 열어 볼 달</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <select id="fYear2"></select>
+              <select id="fMonth2"></select>
+            </div>
+          </div>
+          <div class="field" style="justify-content:flex-end">
+            <p class="form-note" style="margin:0">달력은 2026년 1월 ~ 2027년 12월까지 열려 있어요.<br>날짜를 누르면 그날의 이유와 좋은 시간대가 나옵니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="form-err" id="formErr" role="alert"></p>
+      <div class="form-foot" style="margin-top:16px">
+        <p class="form-note">만세력(절기·60갑자)으로 실제 일진을 계산합니다. 입력 정보는 이 브라우저 밖으로 나가지 않아요.</p>
+        <button type="submit" class="btn-primary" style="width:auto;min-width:240px">내 사주로 달력 열기 →</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="result" hidden>
+    <div class="result-head" id="resultHead"></div>
+
+    <section class="hanji" id="monthHanji"></section>
+
+    <section class="panel">
+      <h2 class="panel-title"><span class="dot"></span>오늘의 일진 · 개운 대시보드 <span class="pt-sub" id="todayLabel"></span></h2>
+      <div class="today-card" id="todayCard"></div>
+    </section>
+
+    <section class="panel cal-wrap">
+      <div class="cand-tabs" id="purposeTabs" role="group" aria-label="택일 목적 바꾸기" style="margin-bottom:14px"></div>
+      <div class="cal-bar">
+        <div class="cal-nav">
+          <button type="button" class="btn-mini" id="prevMonth" aria-label="이전 달">◀</button>
+          <div class="cal-month" id="calMonth"></div>
+          <button type="button" class="btn-mini" id="nextMonth" aria-label="다음 달">▶</button>
+        </div>
+        <div class="cal-legend">
+          <span><i class="lg-good"></i>길일</span>
+          <span><i class="lg-mid"></i>평일</span>
+          <span><i class="lg-care"></i>주의일</span>
+          <span id="calPurpose"></span>
+        </div>
+      </div>
+      <div class="best-strip" id="bestStrip"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div id="dayDetail"></div>
+      <p class="note">색은 <b>내 일간·용신과 그날 일진의 관계</b>로 매긴 참고 등급입니다. 전통 택일의 12직(建除十二神)·천을귀인·공망을 함께 봤고, 큰 계약·수술·소송처럼 되돌리기 어려운 일은 날짜와 관계없이 전문가 확인을 먼저 하세요.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title"><span class="dot"></span>날을 고른 뒤 — 이사·개업을 굳히는 개운 4가지</h2>
+      <div class="luck-grid" id="luckGrid"></div>
+      <p class="note" id="luckNote"></p>
+    </section>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <button type="button" class="btn-ghost" id="btnPrint">🖨 이 달 달력 인쇄 · PDF로 저장</button>
+      <button type="button" class="btn-ghost" id="btnAgain">↺ 다른 목적으로 다시 찾기</button>
+    </div>
+  </main>
+
+    <div class="app-nav" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-right:4px">정운 3차 프로그램</span><span class="chip chip-gold">📅 택일 캘린더</span><a class="btn-mini" href="../naming/index.html" style="text-decoration:none">✍️ 성명학</a><a class="btn-mini" href="../wealth/index.html" style="text-decoration:none">💼 재물 적성</a></div>
+  <footer class="app-foot">
+    <div>
+      <div class="af-brand">正運 · 운명사주 정운<small>사주 리포트 · 2인 궁합 · 택일 캘린더</small></div>
+    </div>
+    <p>이 캘린더는 만세력 계산과 전통 택일법(12직·귀인·공망)을 참고해 만든 생활 안내입니다. 의료·법률·투자 판단을 대신하지 않습니다.<br>© 운명사주 정운 · 제이투포커스</p>
+  </footer>
+</div>
+
+<script src="assets/manse.js"></script>
+<script src="assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
