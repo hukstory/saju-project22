@@ -72,7 +72,7 @@
   .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(212,175,55,0))}
 
   /* ───── cards ───── */
-  .cards{display:grid;gap:12px}
+  .cards{display:grid;gap:12px;align-items:start}
   @media (min-width:720px){ .cards{grid-template-columns:1fr 1fr} }
 
   .card{
@@ -154,10 +154,12 @@
   .copy:active{background:rgba(212,175,55,.26)}
   .copy.done{background:rgba(120,190,140,.20);border-color:rgba(120,190,140,.55);color:#bfe6c8}
   .steps{margin:9px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--muted);line-height:1.75;counter-reset:s}
-  .steps li{display:flex;gap:7px}
+  .steps li{position:relative;padding-left:23px}
+  .steps li+li{margin-top:3px}
   .steps li::before{
     counter-increment:s;content:counter(s);
-    flex:none;width:16px;height:16px;margin-top:2.5px;border-radius:50%;
+    position:absolute;left:0;top:3px;
+    width:16px;height:16px;border-radius:50%;
     background:rgba(212,175,55,.18);color:var(--gold-soft);
     font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
   }
